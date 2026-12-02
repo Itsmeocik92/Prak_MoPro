@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <!-- Gambar Produk -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/iv_cart_image"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
+            tools:src="@tools:sample/avatars" />
+
+        <!-- ProgressBar Loading Gambar -->
+        <ProgressBar
+            android:id="@+id/progress_bar_image"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/iv_cart_image"
+            app:layout_constraintEnd_toEndOf="@id/iv_cart_image"
+            app:layout_constraintStart_toStartOf="@id/iv_cart_image"
+            app:layout_constraintTop_toTopOf="@id/iv_cart_image" />
+
+        <!-- Judul Produk -->
+        <TextView
+            android:id="@+id/tv_cart_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btn_delete_cart"
+            app:layout_constraintStart_toEndOf="@id/iv_cart_image"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Sepatu Kuning Sporty" />
+
+        <!-- Badge Jumlah / Qty -->
+        <TextView
+            android:id="@+id/tv_cart_qty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="4dp"
+            android:background="#F0F0F0"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:textColor="@color/text_dark"
+            android:textSize="11sp"
+            app:layout_constraintStart_toEndOf="@id/iv_cart_image"
+            app:layout_constraintTop_toBottomOf="@id/tv_cart_title"
+            tools:text="Qty: 1" />
+
+        <!-- Harga Produk -->
+        <TextView
+            android:id="@+id/tv_cart_price"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/primary_blue"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_delete_cart"
+            app:layout_constraintStart_toEndOf="@id/iv_cart_image"
+            app:layout_constraintTop_toBottomOf="@id/tv_cart_qty"
+            tools:text="Rp 230.000" />
+
+        <!-- Tombol Hapus Keranjang -->
+        <ImageView
+            android:id="@+id/btn_delete_cart"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/hapus"
+            android:padding="8dp"
+            android:src="@drawable/ic_delete"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/red_primary" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_home_footer.xml
+    Footer replika Navbar Bawah yang diletakkan sebagai item terakhir di dalam RecyclerView (via HomeFooterAdapter).
+    Tujuan: Agar saat Screenshot Panjang (Scroll Capture), bar navigasi bawah ikut tertangkap dalam gambar.
+    PENTING: Layout ini sengaja menggunakan LinearLayout biasa (BUKAN BottomNavigationView Material),
+    karena BottomNavigationView tidak bisa dirender dengan benar di dalam RecyclerView ViewHolder
+    akibat ketergantungan pada WindowInsets yang tidak tersedia di dalam RecyclerView.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:background="@color/bottom_nav_background"
+    android:orientation="horizontal"
+    android:elevation="8dp">
+
+    <!-- Tab 1: Beranda (Aktif - Merah) -->
+    <LinearLayout
+        android:id="@+id/tab_beranda"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@android:drawable/ic_menu_compass"
+            android:contentDescription="@string/beranda"
+            android:tint="@color/red_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/beranda"
+            android:textColor="@color/red_primary"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Tab 2: Cart (Non-aktif - Abu) -->
+    <LinearLayout
+        android:id="@+id/tab_cart"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@android:drawable/ic_menu_save"
+            android:contentDescription="@string/cart"
+            android:tint="@color/text_gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/cart"
+            android:textColor="@color/text_gray"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Tab 3: Profil (Non-aktif - Abu) -->
+    <LinearLayout
+        android:id="@+id/tab_profil"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@android:drawable/ic_menu_my_calendar"
+            android:contentDescription="@string/profil"
+            android:tint="@color/text_gray" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/profil"
+            android:textColor="@color/text_gray"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_main.xml
+    Layout utama MainActivity. FrameLayout (fragment_container) mengisi FULL layar (match_parent).
+    BottomNavigationView di-overlay di atas konten menggunakan ConstraintLayout.
+    Efeknya: fragment_container memiliki ruang penuh, dan RecyclerView di HomeFragment
+    dapat di-scroll sampai bawah tanpa terhalang bar. Bar tetap fixed di atas konten.
+
+    CATATAN SCREENSHOT PANJANG:
+    BottomNavigationView adalah komponen native yang di-pin ke bawah layar — tidak ikut
+    ter-capture saat scroll capture. Ini sudah diketahui dan merupakan keterbatasan bawaan Android.
+    Tampilan scrollable (produk + search bar) tetap ter-capture dengan lengkap.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- Penampung Fragment: mengisi SELURUH layar (full-height) -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Bottom Navigation di-overlay di atas fragment_container (bukan di bawahnya) -->
+    <!-- Komponen ini tetap fixed di bawah layar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:elevation="8dp"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/bottom_nav_color_selector"
+        app:itemTextColor="@color/bottom_nav_color_selector"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
